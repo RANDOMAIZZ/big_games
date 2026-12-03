@@ -35,6 +35,30 @@
     </div>
   </section>
 
+  <section class="block admin" id="admin" hidden>
+    <h2>Панель администратора</h2>
+    <p class="muted adm-meta"><span id="adm-time"></span> · обновляется раз в 30 с · <button type="button" class="link" id="adm-refresh">обновить</button></p>
+    <h3 class="adm-h">Сейчас</h3>
+    <div class="tiles" id="adm-now"></div>
+    <h3 class="adm-h">Всего</h3>
+    <div class="tiles" id="adm-totals"></div>
+    <h3 class="adm-h">Онлайн за 24 часа</h3>
+    <div class="legend"><span><i class="sw s1"></i>В игре</span><span><i class="sw s2"></i>Лаунчер открыт</span></div>
+    <div class="chart" id="adm-online"></div>
+    <h3 class="adm-h">За 14 дней</h3>
+    <div class="multiples" id="adm-days"></div>
+    <details class="adm-table">
+      <summary>Таблица по дням</summary>
+      <div class="scroll"><table id="adm-daytable"></table></div>
+    </details>
+    <div class="adm-cols">
+      <div><h3 class="adm-h">Новые игроки</h3><table id="adm-players"></table></div>
+      <div><h3 class="adm-h">Вылеты</h3><table id="adm-crashes"></table></div>
+      <div><h3 class="adm-h">Жалобы</h3><table id="adm-reports"></table></div>
+      <div><h3 class="adm-h">Версии в открытых лаунчерах</h3><table id="adm-versions"></table></div>
+    </div>
+  </section>
+
   <section class="block" id="rooms-block">
     <h2>Сейчас в игре</h2>
     <div id="rooms" class="rooms"><p class="muted">Загружаю комнаты…</p></div>
