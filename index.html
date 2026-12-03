@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Russian Rider Online</title>
+<meta name="description" content="Russian Rider Online Remaster — онлайн-гонки по русским дорогам. Открытый бета-тест: скачай лаунчер и катайся с друзьями.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Roboto+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <img class="hero-art" src="img/hero.jpg" alt="Машина в гараже Russian Rider Online">
+  <button class="btn-acc" id="acc-btn" type="button">Войти</button>
+  <div class="hero-field" aria-hidden="true"></div>
+  <div class="hero-in">
+    <h1 class="logo"><span>RUSSIAN</span><span class="red">RIDER</span></h1>
+    <p class="tag">Онлайн-гонки, дрифт и погони по русским дорогам. Открытый бета-тест — участники получат награду.</p>
+    <a class="btn-play" href="#" id="download">Скачать лаунчер</a>
+    <p class="small">Windows 10/11 · ~3 ГБ · лаунчер сам скачает и обновит игру</p>
+    <p class="live" id="live"><i></i><span>Проверяю сервер…</span></p>
+  </div>
+  <div class="band" aria-hidden="true"><span>ОТКРЫТАЯ БЕТА</span></div>
+</header>
+
+<main>
+  <section class="block" id="account" hidden>
+    <h2>Мой аккаунт</h2>
+    <div class="card">
+      <div class="card-head"><b id="me-nick"></b><span id="me-tags"></span></div>
+      <dl class="stats" id="me-stats"></dl>
+      <div class="card-foot"><span class="muted" id="me-login"></span><button class="btn-ghost" id="logout" type="button">Выйти</button></div>
+    </div>
+  </section>
+
+  <section class="block" id="rooms-block">
+    <h2>Сейчас в игре</h2>
+    <div id="rooms" class="rooms"><p class="muted">Загружаю комнаты…</p></div>
+  </section>
+
+  <section class="block">
+    <h2>Лучшие игроки</h2>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <ol class="top" id="top"><li class="muted">Загружаю…</li></ol>
+  </section>
+
+  <section class="block shots">
+    <h2>Что внутри</h2>
+    <div class="shots-row">
+      <figure><img src="img/banner2.jpg" alt="" loading="lazy"><figcaption>Контейнеры и рулетка призов</figcaption></figure>
+      <figure><img src="img/banner4.jpg" alt="" loading="lazy"><figcaption>214 вариантов дисков</figcaption></figure>
+      <figure><img src="img/banner3.jpg" alt="" loading="lazy"><figcaption>Инвентарь, номера и события</figcaption></figure>
+      <figure><img src="img/banner5.jpg" alt="" loading="lazy"><figcaption>Достижения по группам</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Новости</h2>
+    <ul class="news" id="news"><li class="muted">Загружаю…</li></ul>
+  </section>
+</main>
+
+<footer>
+  <img class="foot-art" src="img/hero2.jpg" alt="" loading="lazy">
+  <div class="foot-in">
+    <p class="logo small-logo"><span>RUSSIAN</span><span class="red">RIDER</span></p>
+    <p class="muted">Online Remaster. Это бета: возможны ошибки и сбросы прогресса.</p>
+  </div>
+</footer>
+<dialog id="auth" aria-labelledby="auth-title">
+  <form id="auth-form" novalidate>
+    <h3 id="auth-title" class="visually-hidden">Вход в аккаунт</h3>
+    <div class="tabs auth-tabs" role="tablist">
+      <button type="button" data-tab="login" aria-selected="true">Вход</button>
+      <button type="button" data-tab="register" aria-selected="false">Регистрация</button>
+    </div>
+    <label>Логин<input name="login" autocomplete="username" required maxlength="20" placeholder="латиница, цифры, _"></label>
+    <label class="reg">Ник в игре (видят все)<input name="nick" maxlength="24" placeholder="2–24 символа"></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" required maxlength="64" placeholder="от 6 символов"></label>
+    <label class="reg">Пароль ещё раз<input name="password2" type="password" autocomplete="new-password" maxlength="64"></label>
+    <label class="check reg"><input type="checkbox" name="agree"> Принимаю правила игры и хранение данных</label>
+    <button type="button" class="link reg" id="rules-btn">Читать правила</button>
+    <p class="err" id="auth-err" role="alert"></p>
+    <div class="dlg-foot">
+      <button type="button" class="btn-ghost" id="auth-close">Отмена</button>
+      <button type="submit" class="btn-play btn-sm" id="auth-go">Войти</button>
+    </div>
+    <p class="muted fine">Этот же логин и пароль подходят для входа в игре. Забыли пароль — напишите в поддержку в игре.</p>
+  </form>
+</dialog>
+
+<dialog id="rules" aria-labelledby="rules-title">
+  <h3 id="rules-title">Правила игры</h3>
+  <ol class="rules-list">
+    <li>Читы, программы для подмены трафика, использование ошибок игры ради денег и наград — бан аккаунта и адреса.</li>
+    <li>Оскорбления, угрозы, травля, политика, реклама и спам в чате — мут или бан.</li>
+    <li>Ник, аватар и номера без мата, оскорблений и чужих имён. Неподходящий ник могут сменить.</li>
+    <li>Специально мешать другим (таран в гонке, засада на спавне, подставы в режимах) — кик или бан.</li>
+    <li>Продажа и передача аккаунтов, игровых денег и предметов за реальные деньги запрещена.</li>
+    <li>Решение администрации можно оспорить через поддержку в игре.</li>
+    <li>Это бета-тест: возможны ошибки, сбросы прогресса и изменения баланса. Участники беты получат награду.</li>
+  </ol>
+  <h4>Данные аккаунта</h4>
+  <p>Сервер хранит: логин, хеш пароля (сам пароль не хранится), ник, профиль и статистику игры, сообщения чата, IP-адрес входов (защита от взлома и обхода банов). Данные не передаются третьим лицам и нужны только для работы игры. Отчёт о вылете отправляется только с твоего согласия, без имени пользователя и путей к папкам. Удалить аккаунт можно через поддержку в игре.</p>
+  <div class="dlg-foot">
+    <button type="button" class="btn-ghost" id="rules-close">Закрыть</button>
+    <button type="button" class="btn-play btn-sm" id="rules-ok">Принимаю</button>
+  </div>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>
